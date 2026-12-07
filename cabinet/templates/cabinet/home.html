@@ -1,0 +1,46 @@
+
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Головна сторінка</h2>
+
+    <h3>
+        {% if name %}
+            Вітаємо, {{ name }}!
+        {% else %}
+            Вітаємо у вашому особистому кабінеті!
+        {% endif %}
+    </h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Введіть своє ім'я:</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Ваше ім'я"
+            value="{{ name }}"
+            required
+        >
+
+        <button type="submit">Зберегти ім'я</button>
+    </form>
+
+    <div class="info">
+        <p>
+            <strong>Останнє відвідування:</strong>
+            {{ last_visit }}
+        </p>
+
+        <p>
+            <strong>Поточна тема:</strong>
+            {{ theme }}
+        </p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Мої справи</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="action" value="add">
+
+        <input
+            type="text"
+            name="task"
+            placeholder="Введіть нову справу"
+            required
+        >
+
+        <button type="submit">Додати справу</button>
+    </form>
+
+    <h3>Список справ:</h3>
+
+    {% if tasks %}
+        <ul class="task-list">
+
+            {% for task in tasks %}
+                <li>
+                    <span>{{ task.name }}</span>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="delete"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="task_id"
+                            value="{{ task.id }}"
+                        >
+
+                        <button type="submit" class="delete-btn">
+                            Видалити
+                        </button>
+                    </form>
+                </li>
+            {% endfor %}
+
+        </ul>
+    {% else %}
+        <p>У вас поки немає справ.</p>
+    {% endif %}
+
+    <div class="info">
+        <h3>Загальна кількість справ: {{ task_count }}</h3>
+    </div>
+</div>
+
+{% endblock %}

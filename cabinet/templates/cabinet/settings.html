@@ -1,0 +1,107 @@
+
+{% extends 'cabinet/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Налаштування</h2>
+
+    <div class="info">
+        <h3>Інформація про користувача</h3>
+
+        <p>
+            <strong>Ім'я:</strong>
+            {% if name %}
+                {{ name }}
+            {% else %}
+                Не вказано
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Тема:</strong> {{ theme }}
+        </p>
+
+        <p>
+            <strong>Кількість справ:</strong> {{ task_count }}
+        </p>
+    </div>
+
+    <div class="setting">
+        <h3>Зміна теми</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="action"
+                value="change_theme"
+            >
+
+            <select name="theme">
+                <option value="light">Світла</option>
+                <option value="dark">Темна</option>
+            </select>
+
+            <button type="submit">Змінити тему</button>
+        </form>
+    </div>
+
+    <div class="setting">
+        <h3>Видалення імені</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="action"
+                value="delete_name"
+            >
+
+            <button type="submit" class="delete-btn">
+                Видалити ім'я
+            </button>
+        </form>
+    </div>
+
+    <div class="setting">
+        <h3>Очищення списку справ</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="action"
+                value="clear_tasks"
+            >
+
+            <button type="submit" class="delete-btn">
+                Очистити всі справи
+            </button>
+        </form>
+    </div>
+
+    <div class="setting">
+        <h3>Видалення cookie теми</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="action"
+                value="delete_cookie"
+            >
+
+            <button type="submit" class="delete-btn">
+                Видалити cookie темної теми
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
